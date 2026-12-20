@@ -25,6 +25,7 @@ export type Database = {
           id: string
           invited_by: string
         }
+        ComputedFields: never
         Insert: {
           can_send_invitations?: boolean
           can_view_attendee_info?: boolean
@@ -116,6 +117,7 @@ export type Database = {
           venue_map_url: string | null
           whatsapp_template: string | null
         }
+        ComputedFields: never
         Insert: {
           already_image_url?: string | null
           bride_name?: string | null
@@ -261,6 +263,7 @@ export type Database = {
           scanned_at: string | null
           scanned_by: string | null
         }
+        ComputedFields: never
         Insert: {
           apology_message?: string | null
           caption_text?: string | null
@@ -325,6 +328,7 @@ export type Database = {
           is_assistant_account: boolean
           is_super_admin: boolean
         }
+        ComputedFields: never
         Insert: {
           approval_status?: string
           created_at?: string
@@ -352,6 +356,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
