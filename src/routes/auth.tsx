@@ -14,6 +14,10 @@ export const Route = createFileRoute("/auth")({
     meta: [
       { title: "تسجيل الدخول — منصة دعوات الزفاف" },
       { name: "description", content: "سجل دخول أو أنشئ حساب مضيف لإدارة دعوات زفافك." },
+      { property: "og:title", content: "تسجيل الدخول — دعوة" },
+      { property: "og:description", content: "إدارة مناسباتك ودعواتك في مكان واحد." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: AuthPage,
@@ -60,22 +64,22 @@ function AuthPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 py-10">
+    <div className="flex min-h-screen items-center justify-center px-5 py-10 sm:py-16">
       <div className="w-full max-w-md">
-        <Link to="/" className="mb-6 flex items-center justify-center gap-2">
+        <Link to="/" className="mb-8 flex items-center justify-center gap-2" aria-label="دعوة — العودة للرئيسية">
           <Sparkles className="size-5 text-gold" />
-          <span className="font-serif text-xl font-bold text-primary">دعوة</span>
+          <span className="font-serif text-3xl font-bold text-primary">دعوة</span>
         </Link>
 
-        <Card className="border-gold/30 shadow-xl shadow-primary/5">
-          <CardHeader className="text-center">
-            <CardTitle className="font-serif text-2xl">لوحة المضيف</CardTitle>
-            <CardDescription>سجل دخول لإدارة دعواتك أو أنشئ حساباً جديداً</CardDescription>
+        <Card className="paper-shadow border-border">
+          <CardHeader className="pb-5 pt-8 text-center">
+            <CardTitle className="font-serif text-3xl text-primary">أهلًا بعودتك</CardTitle>
+            <CardDescription className="mt-2 leading-7">مناسباتك، دعواتك، وكل التفاصيل الجميلة<br />تنتظرك هنا.</CardDescription>
           </CardHeader>
           <CardContent>
             <Tabs defaultValue="signin" className="w-full">
               <TabsList className="grid w-full grid-cols-2">
-                <TabsTrigger value="signin">دخول</TabsTrigger>
+                <TabsTrigger value="signin">تسجيل الدخول</TabsTrigger>
                 <TabsTrigger value="signup">حساب جديد</TabsTrigger>
               </TabsList>
 
@@ -90,11 +94,11 @@ function AuthPage() {
                 >
                   <div className="space-y-2">
                     <Label htmlFor="si-email">البريد الإلكتروني</Label>
-                    <Input id="si-email" name="email" type="email" required dir="ltr" />
+                    <Input id="si-email" name="email" type="email" autoComplete="email" placeholder="name@example.com" required dir="ltr" />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="si-pw">كلمة المرور</Label>
-                    <Input id="si-pw" name="password" type="password" required minLength={6} dir="ltr" />
+                    <Input id="si-pw" name="password" type="password" autoComplete="current-password" required minLength={6} dir="ltr" />
                   </div>
                   <Button type="submit" className="w-full" disabled={loading}>
                     {loading ? "جاري الدخول..." : "تسجيل الدخول"}
@@ -117,15 +121,16 @@ function AuthPage() {
                 >
                   <div className="space-y-2">
                     <Label htmlFor="su-name">الاسم</Label>
-                    <Input id="su-name" name="name" required maxLength={80} />
+                    <Input id="su-name" name="name" autoComplete="name" required maxLength={80} />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="su-email">البريد الإلكتروني</Label>
-                    <Input id="su-email" name="email" type="email" required dir="ltr" />
+                    <Input id="su-email" name="email" type="email" autoComplete="email" placeholder="name@example.com" required dir="ltr" />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="su-pw">كلمة المرور</Label>
-                    <Input id="su-pw" name="password" type="password" required minLength={6} dir="ltr" />
+                    <Input id="su-pw" name="password" type="password" autoComplete="new-password" required minLength={6} dir="ltr" />
+                    <p className="text-xs text-muted-foreground">استخدمي 6 أحرف على الأقل لكلمة المرور.</p>
                   </div>
                   <Button type="submit" className="w-full" disabled={loading}>
                     {loading ? "جاري الإنشاء..." : "إنشاء الحساب"}
@@ -135,6 +140,7 @@ function AuthPage() {
             </Tabs>
           </CardContent>
         </Card>
+        <p className="mt-6 text-center text-sm text-muted-foreground"><Link to="/" className="rounded-md px-3 py-2 text-primary underline-offset-4 hover:underline">العودة إلى الرئيسية</Link></p>
       </div>
     </div>
   );
