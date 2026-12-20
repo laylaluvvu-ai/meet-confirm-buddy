@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep SQL-only scheduled maintenance and its read-only boundary tests in `maintenance/`; retention runs in PostgreSQL so it does not depend on visits or publishing.
