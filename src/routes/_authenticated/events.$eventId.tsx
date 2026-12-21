@@ -66,7 +66,14 @@ import { composeInvitationImage, companionsLabel } from "@/lib/compose-invitatio
 
 
 export const Route = createFileRoute("/_authenticated/events/$eventId")({
-  head: () => ({ meta: [{ title: "إدارة المناسبة" }] }),
+  head: () => ({ meta: [
+    { title: "إدارة المناسبة — دعوة" },
+    { name: "description", content: "إدارة الدعوات والمدعوين وتصميم دعوتك ومتابعة الحضور." },
+    { property: "og:title", content: "إدارة المناسبة — دعوة" },
+    { property: "og:description", content: "دعواتك ومدعوك وتفاصيل مناسبتك في مكان واحد." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
   component: EventEditor,
   notFoundComponent: () => (
     <div className="py-12 text-center">
@@ -284,12 +291,12 @@ function EventEditor() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between flex-wrap gap-2">
-        <div className="flex items-center gap-2">
+      <div className="rounded-2xl border border-border bg-card p-4 sm:p-5">
+        <div className="flex min-w-0 items-center gap-2">
           <Button variant="ghost" size="sm" onClick={() => nav({ to: "/dashboard" })}>
             <ArrowRight className="size-4" /> عودة
           </Button>
-          <h1 className="font-serif text-xl font-bold text-primary">{ev.title}</h1>
+          <h1 className="min-w-0 flex-1 break-words font-serif text-2xl font-bold text-primary">{ev.title}</h1>
           {!isHost && <Badge variant="outline">مساعد</Badge>}
         </div>
       </div>
@@ -308,7 +315,7 @@ function EventEditor() {
       </div>
 
       <Tabs defaultValue={invitations.length === 0 ? (isHost ? "event" : "invitations") : "invitations"}>
-        <TabsList className="flex-wrap h-auto">
+        <TabsList aria-label="أقسام المناسبة" className="flex h-auto w-full flex-wrap justify-start gap-1 p-2">
           <TabsTrigger value="invitations">الدعوات</TabsTrigger>
           <TabsTrigger value="guests">المدعوون</TabsTrigger>
           {isHost && <TabsTrigger value="design">صورة الدعوة</TabsTrigger>}
