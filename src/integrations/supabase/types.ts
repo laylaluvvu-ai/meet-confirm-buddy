@@ -56,6 +56,39 @@ export type Database = {
           },
         ]
       }
+      event_studio_designs: {
+        Row: {
+          draft: Json | null
+          enabled: boolean
+          event_id: string
+          published_doc: Json | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          draft?: Json | null
+          enabled?: boolean
+          event_id: string
+          published_doc?: Json | null
+          updated_at?: string
+        }
+        Update: {
+          draft?: Json | null
+          enabled?: boolean
+          event_id?: string
+          published_doc?: Json | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_studio_designs_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: true
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       events: {
         Row: {
           already_image_url: string | null

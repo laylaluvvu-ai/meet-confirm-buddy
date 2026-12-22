@@ -11,6 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { QRCard } from "@/components/QRCard";
 import { toast } from "sonner";
 import { CalendarDays, MapPin, CheckCircle2, XCircle, Sparkles, ShieldCheck, Download, Share2 } from "lucide-react";
+import { StudioGuestView } from "@/components/studio/guest-view";
 import { composeInvitationImage, companionsLabel } from "@/lib/compose-invitation";
 
 export const Route = createFileRoute("/i/$code")({
@@ -473,8 +474,9 @@ function InvitePage() {
   return (
     <div className="min-h-screen px-4 py-8">
       <div className="mx-auto max-w-xl space-y-6">
-        {/* RSVP first so guests always see it before scrolling */}
-        <Card className="border-gold/30">
+        <StudioGuestView code={code} />
+        {/* Current RSVP remains the only response system. */}
+        <Card id="existing-rsvp" className="scroll-mt-4 border-gold/30">
           <CardHeader>
             <CardTitle className="font-serif text-xl">
               {checkedIn

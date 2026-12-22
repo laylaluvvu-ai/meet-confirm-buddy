@@ -19,6 +19,9 @@ import { Route as GPublicCodeRouteImport } from './routes/g.$publicCode'
 import { Route as ICodeRouteImport } from './routes/i.$code'
 import { Route as SScanCodeRouteImport } from './routes/s.$scanCode'
 import { Route as AuthenticatedEventsEventIdRouteImport } from './routes/_authenticated/events.$eventId'
+import { Route as AuthenticatedStudioEventIdRouteImport } from './routes/_authenticated/studio.$eventId'
+import { Route as ApiStudioSplatRouteImport } from './routes/api/studio/$'
+import { Route as ApiPublicStudioSplatRouteImport } from './routes/api/public/studio/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -70,6 +73,22 @@ const AuthenticatedEventsEventIdRoute =
     path: '/events/$eventId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedStudioEventIdRoute =
+  AuthenticatedStudioEventIdRouteImport.update({
+    id: '/studio/$eventId',
+    path: '/studio/$eventId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const ApiStudioSplatRoute = ApiStudioSplatRouteImport.update({
+  id: '/api/studio/$',
+  path: '/api/studio/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicStudioSplatRoute = ApiPublicStudioSplatRouteImport.update({
+  id: '/api/public/studio/$',
+  path: '/api/public/studio/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -81,6 +100,9 @@ export interface FileRoutesByFullPath {
   '/i/$code': typeof ICodeRoute
   '/s/$scanCode': typeof SScanCodeRoute
   '/events/$eventId': typeof AuthenticatedEventsEventIdRoute
+  '/studio/$eventId': typeof AuthenticatedStudioEventIdRoute
+  '/api/studio/$': typeof ApiStudioSplatRoute
+  '/api/public/studio/$': typeof ApiPublicStudioSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -92,6 +114,9 @@ export interface FileRoutesByTo {
   '/i/$code': typeof ICodeRoute
   '/s/$scanCode': typeof SScanCodeRoute
   '/events/$eventId': typeof AuthenticatedEventsEventIdRoute
+  '/studio/$eventId': typeof AuthenticatedStudioEventIdRoute
+  '/api/studio/$': typeof ApiStudioSplatRoute
+  '/api/public/studio/$': typeof ApiPublicStudioSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -105,6 +130,9 @@ export interface FileRoutesById {
   '/i/$code': typeof ICodeRoute
   '/s/$scanCode': typeof SScanCodeRoute
   '/_authenticated/events/$eventId': typeof AuthenticatedEventsEventIdRoute
+  '/_authenticated/studio/$eventId': typeof AuthenticatedStudioEventIdRoute
+  '/api/studio/$': typeof ApiStudioSplatRoute
+  '/api/public/studio/$': typeof ApiPublicStudioSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -118,6 +146,9 @@ export interface FileRouteTypes {
     | '/i/$code'
     | '/s/$scanCode'
     | '/events/$eventId'
+    | '/studio/$eventId'
+    | '/api/studio/$'
+    | '/api/public/studio/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -129,6 +160,9 @@ export interface FileRouteTypes {
     | '/i/$code'
     | '/s/$scanCode'
     | '/events/$eventId'
+    | '/studio/$eventId'
+    | '/api/studio/$'
+    | '/api/public/studio/$'
   id:
     | '__root__'
     | '/'
@@ -141,6 +175,9 @@ export interface FileRouteTypes {
     | '/i/$code'
     | '/s/$scanCode'
     | '/_authenticated/events/$eventId'
+    | '/_authenticated/studio/$eventId'
+    | '/api/studio/$'
+    | '/api/public/studio/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -150,6 +187,8 @@ export interface RootRouteChildren {
   GPublicCodeRoute: typeof GPublicCodeRoute
   ICodeRoute: typeof ICodeRoute
   SScanCodeRoute: typeof SScanCodeRoute
+  ApiStudioSplatRoute: typeof ApiStudioSplatRoute
+  ApiPublicStudioSplatRoute: typeof ApiPublicStudioSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -224,6 +263,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedEventsEventIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/studio/$eventId': {
+      id: '/_authenticated/studio/$eventId'
+      path: '/studio/$eventId'
+      fullPath: '/studio/$eventId'
+      preLoaderRoute: typeof AuthenticatedStudioEventIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/studio/$': {
+      id: '/api/studio/$'
+      path: '/api/studio/$'
+      fullPath: '/api/studio/$'
+      preLoaderRoute: typeof ApiStudioSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/studio/$': {
+      id: '/api/public/studio/$'
+      path: '/api/public/studio/$'
+      fullPath: '/api/public/studio/$'
+      preLoaderRoute: typeof ApiPublicStudioSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -232,6 +292,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedScanRoute: typeof AuthenticatedScanRoute
   AuthenticatedEventsEventIdRoute: typeof AuthenticatedEventsEventIdRoute
+  AuthenticatedStudioEventIdRoute: typeof AuthenticatedStudioEventIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -239,6 +300,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedScanRoute: AuthenticatedScanRoute,
   AuthenticatedEventsEventIdRoute: AuthenticatedEventsEventIdRoute,
+  AuthenticatedStudioEventIdRoute: AuthenticatedStudioEventIdRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -251,6 +313,8 @@ const rootRouteChildren: RootRouteChildren = {
   GPublicCodeRoute: GPublicCodeRoute,
   ICodeRoute: ICodeRoute,
   SScanCodeRoute: SScanCodeRoute,
+  ApiStudioSplatRoute: ApiStudioSplatRoute,
+  ApiPublicStudioSplatRoute: ApiPublicStudioSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
