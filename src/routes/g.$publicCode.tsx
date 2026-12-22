@@ -2,6 +2,7 @@ import { createFileRoute, notFound, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
+import { StudioGuestView } from "@/components/studio/guest-view";
 import { getEventByPublicCode, joinPublicEvent } from "@/lib/invitations.functions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -141,6 +142,7 @@ function PublicJoinPage() {
   return (
     <div className="min-h-screen px-4 py-8">
       <div className="mx-auto max-w-xl space-y-6">
+        <StudioGuestView code={publicCode} kind="shared" rsvpEnabled={event.rsvp_enabled !== false} />
         {event.cover_image_url ? (
           <Card className="overflow-hidden border-gold/40 shadow-2xl shadow-primary/10">
             <img src={event.cover_image_url} alt="دعوة" className="block w-full h-auto" />
@@ -177,7 +179,7 @@ function PublicJoinPage() {
         )}
 
         {event.rsvp_enabled !== false && (
-        <Card className="border-gold/30">
+        <Card id="existing-rsvp" className="scroll-mt-4 border-gold/30">
           <CardHeader>
             <CardTitle className="font-serif text-xl">سجّل اسمك وأكّد حضورك</CardTitle>
           </CardHeader>
