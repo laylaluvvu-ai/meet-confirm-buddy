@@ -25,6 +25,7 @@ export type Database = {
           id: string
           invited_by: string
         }
+        ComputedFields: never
         Insert: {
           can_send_invitations?: boolean
           can_view_attendee_info?: boolean
@@ -50,6 +51,39 @@ export type Database = {
             foreignKeyName: "event_collaborators_event_id_fkey"
             columns: ["event_id"]
             isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      event_studio_designs: {
+        Row: {
+          draft: Json | null
+          enabled: boolean
+          event_id: string
+          published_doc: Json | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          draft?: Json | null
+          enabled?: boolean
+          event_id: string
+          published_doc?: Json | null
+          updated_at?: string
+        }
+        Update: {
+          draft?: Json | null
+          enabled?: boolean
+          event_id?: string
+          published_doc?: Json | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_studio_designs_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: true
             referencedRelation: "events"
             referencedColumns: ["id"]
           },
@@ -116,6 +150,7 @@ export type Database = {
           venue_map_url: string | null
           whatsapp_template: string | null
         }
+        ComputedFields: never
         Insert: {
           already_image_url?: string | null
           bride_name?: string | null
@@ -261,6 +296,7 @@ export type Database = {
           scanned_at: string | null
           scanned_by: string | null
         }
+        ComputedFields: never
         Insert: {
           apology_message?: string | null
           caption_text?: string | null
@@ -325,6 +361,7 @@ export type Database = {
           is_assistant_account: boolean
           is_super_admin: boolean
         }
+        ComputedFields: never
         Insert: {
           approval_status?: string
           created_at?: string
@@ -352,6 +389,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
