@@ -8,20 +8,6 @@
       "when": 1791535111180,
       "tag": "0000_add_rsvp_enabled_to_events",
       "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1797779462705,
-      "tag": "0001_enable_daily_invitation_cleanup",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "7",
-      "when": 1797930043676,
-      "tag": "0002_event_invitation_studio",
-      "breakpoints": true
     }
   ]
 }

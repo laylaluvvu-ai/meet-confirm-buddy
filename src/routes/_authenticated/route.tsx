@@ -40,28 +40,28 @@ function AuthedLayout() {
 
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-20 border-b border-border bg-background/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <Link to="/" className="flex w-fit items-center gap-2">
+      <header className="sticky top-0 z-20 border-b border-gold/20 bg-background/80 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+          <Link to="/" className="flex items-center gap-2">
             <Sparkles className="size-5 text-gold" />
-            <span className="font-serif text-2xl font-bold text-primary">دعوة</span>
+            <span className="font-serif text-lg font-bold text-primary">دعوة</span>
           </Link>
-          <nav aria-label="إدارة الموقع" className="flex w-full flex-wrap items-center gap-1 [&>a]:px-2 [&>button]:px-2 sm:w-auto sm:[&>a]:px-3 sm:[&>button]:px-3">
+          <nav className="flex items-center gap-1">
             <Button asChild variant="ghost" size="sm">
-              <Link to="/dashboard" activeProps={{ className: "bg-secondary text-primary" }}>
+              <Link to="/dashboard">
                 <LayoutDashboard className="size-4" />
                 مناسباتي
               </Link>
             </Button>
             <Button asChild variant="ghost" size="sm">
-              <Link to="/scan" activeProps={{ className: "bg-secondary text-primary" }}>
+              <Link to="/scan">
                 <ScanLine className="size-4" />
                 مسح
               </Link>
             </Button>
             {profile?.is_super_admin && (
               <Button asChild variant="ghost" size="sm">
-                <Link to="/admin" activeProps={{ className: "bg-secondary text-primary" }}>
+                <Link to="/admin">
                   <ShieldCheck className="size-4" />
                   المشرف
                   {profile.pending_count > 0 && (
@@ -80,7 +80,7 @@ function AuthedLayout() {
           </nav>
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <main className="mx-auto max-w-6xl px-4 py-6">
         {profileQ.isLoading ? (
           <p className="text-center py-12 text-muted-foreground">جاري التحميل...</p>
         ) : profile && profile.approval_status === "pending" ? (

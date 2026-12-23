@@ -12,14 +12,7 @@ import { toast } from "sonner";
 import { Plus, CalendarDays, MapPin, Trash2, Users, Sparkles } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  head: () => ({ meta: [
-    { title: "مناسباتي — دعوة" },
-    { name: "description", content: "إدارة مناسباتك ودعواتك ومتابعة التفاصيل." },
-    { property: "og:title", content: "مناسباتي — دعوة" },
-    { property: "og:description", content: "إدارة مناسباتك ودعواتك في مكان واحد." },
-    { property: "og:type", content: "website" },
-    { name: "twitter:card", content: "summary_large_image" },
-  ] }),
+  head: () => ({ meta: [{ title: "مناسباتي" }] }),
   component: EventsList,
 });
 
@@ -63,13 +56,12 @@ function EventsList() {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 rounded-2xl border border-border bg-card p-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-7">
-        <div className="min-w-0">
-          <p className="mb-1 text-xs font-bold text-gold">كل تفاصيل فرحتك</p>
-          <h1 className="font-serif text-3xl font-bold text-primary">مناسباتي</h1>
-          <p className="mt-2 text-sm text-muted-foreground">جميع الحفلات التي تديرها أو تشارك في تنظيمها</p>
+      <div className="flex items-center justify-between flex-wrap gap-2">
+        <div>
+          <h1 className="font-serif text-2xl font-bold text-primary">مناسباتي</h1>
+          <p className="text-sm text-muted-foreground">جميع الحفلات التي تديرها أو تشارك في تنظيمها</p>
         </div>
-        <Button aria-expanded={showNew} className="w-full sm:w-auto" onClick={() => setShowNew((s) => !s)}>
+        <Button onClick={() => setShowNew((s) => !s)}>
           <Plus className="size-4" /> مناسبة جديدة
         </Button>
       </div>
@@ -109,7 +101,6 @@ function EventsList() {
                     <button
                       key={o.v}
                       type="button"
-                      aria-pressed={inviteMode === o.v}
                       onClick={() => setInviteMode(o.v)}
                       className={`rounded-lg border p-3 text-right transition-colors ${
                         inviteMode === o.v
@@ -147,7 +138,7 @@ function EventsList() {
 
       {hosted.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-lg font-bold text-primary">مناسبات تُديرها <span className="mr-2 rounded-full bg-secondary px-2 py-0.5 text-xs">{hosted.length}</span></h2>
+          <h2 className="font-serif text-lg text-primary">مناسبات تُديرها</h2>
           <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {hosted.map((ev) => (
               <EventCard
@@ -164,7 +155,7 @@ function EventsList() {
 
       {shared.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-lg font-bold text-primary">مناسبات مشاركة معك <span className="mr-2 rounded-full bg-secondary px-2 py-0.5 text-xs">{shared.length}</span></h2>
+          <h2 className="font-serif text-lg text-primary">مناسبات مشاركة معك</h2>
           <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {shared.map((ev) => (
               <EventCard key={ev.id} ev={ev} sharedBadge />
@@ -196,11 +187,11 @@ function EventCard({
     ? new Date(ev.event_date).toLocaleString("ar", { dateStyle: "medium", timeStyle: "short" })
     : null;
   return (
-    <Card className="border-border transition-colors hover:border-primary/40">
-      <CardContent className="space-y-4 p-5">
+    <Card className="border-gold/30 hover:border-gold/60 transition-colors">
+      <CardContent className="p-4 space-y-3">
         <div className="flex items-start justify-between gap-2">
-          <div className="min-w-0 flex-1">
-            <h3 className="break-words font-serif text-xl font-bold text-primary">{ev.title}</h3>
+          <div className="flex-1">
+            <h3 className="font-serif text-lg font-bold text-primary">{ev.title}</h3>
             {(ev.groom_name || ev.bride_name) && (
               <p className="text-sm text-gold">
                 {ev.groom_name} {ev.groom_name && ev.bride_name && "&"} {ev.bride_name}
@@ -209,7 +200,7 @@ function EventCard({
           </div>
           {sharedBadge && <Badge variant="outline">مساعد</Badge>}
         </div>
-        <div className="space-y-2 rounded-xl bg-muted p-3 text-sm text-muted-foreground">
+        <div className="space-y-1 text-xs text-muted-foreground">
           {dateStr && (
             <div className="flex items-center gap-2">
               <CalendarDays className="size-3.5" /> {dateStr}
@@ -220,12 +211,11 @@ function EventCard({
               <MapPin className="size-3.5" /> {ev.venue}
             </div>
           )}
-          {!dateStr && !ev.venue && <p>أضيفي الموعد والمكان من تفاصيل المناسبة</p>}
         </div>
         <div className="flex gap-2 pt-1">
           <Button asChild size="sm" className="flex-1">
             <Link to="/events/$eventId" params={{ eventId: ev.id }}>
-              <Users className="size-4" /> إدارة المناسبة
+              <Users className="size-4" /> فتح
             </Link>
           </Button>
           {onDelete && (
