@@ -9,11 +9,7 @@
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
-    "format": "prettier --write .",
-    "studio:assemble": "node scripts/assemble-studio.mjs",
-    "prebuild": "node scripts/assemble-studio.mjs",
-    "prebuild:dev": "node scripts/assemble-studio.mjs",
-    "test:studio": "bun test src/test/studio-rules.test.ts"
+    "format": "prettier --write ."
   },
   "dependencies": {
     "@fontsource/amiri": "^5.2.8",

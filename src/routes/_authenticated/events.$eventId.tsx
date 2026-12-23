@@ -392,7 +392,6 @@ function EventEditor() {
         </TabsContent>
 
         {isHost && <TabsContent value="design">
-          <Card className="mb-4 border-primary/20 bg-secondary/30"><CardContent className="flex flex-wrap items-center justify-between gap-3 pt-6"><div><h2 className="font-serif text-lg font-bold text-primary">استوديو الدعوات المتحركة</h2><p className="text-sm text-muted-foreground">صفحات وحركات وصوت وتصميم خاص بهذه المناسبة، مع نفس روابط المدعوين والباركود.</p></div><Button asChild><Link to="/studio/$eventId" params={{eventId:ev.id}}>تصميم دعوة متحركة</Link></Button></CardContent></Card>
           <InvitationDesigner
             ev={ev}
             invitations={invitations}
